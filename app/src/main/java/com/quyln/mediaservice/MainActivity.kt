@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var mediaController: MediaController? = null
     private val progressManager = MusicProgressManager()
-
+    private val pendingItems = mutableListOf<MediaItem>()
     private val songList = mutableListOf<MediaItem>()
     private lateinit var adapter: MusicAdapter
 
@@ -85,8 +85,11 @@ class MainActivity : AppCompatActivity() {
                 mediaController = controller
                 progressManager.mediaController = controller
                 progressManager.startTracking()
-
                 refreshSongList(controller)
+                if (pendingItems.isNotEmpty()) {
+                    pendingItems.forEach { addToPlaylist(it) }
+                    pendingItems.clear()
+                }
                 updateCurrentSongInfo(controller)
                 binding.itemNotifi.play.setImageResource(
                     if (controller.isPlaying) R.drawable.pause else R.drawable.play
@@ -107,19 +110,18 @@ class MainActivity : AppCompatActivity() {
         }
         adapter.notifyDataSetChanged()
     }
-
     private fun importSongs(uris: List<Uri>) {
-        if (mediaController == null) {
-            Toast.makeText(this, "Đang kết nối trình phát, thử lại sau nhé", Toast.LENGTH_SHORT).show()
-            return
-        }
         val appContext = applicationContext
         ioExecutor.execute {
             val imported = uris.mapNotNull { uri ->
                 MusicStorage.importSong(appContext, uri)?.let { MusicStorage.toMediaItem(it) }
             }
             runOnUiThread {
-                imported.forEach { addToPlaylist(it) }
+                if (mediaController != null) {
+                    imported.forEach { addToPlaylist(it) }
+                } else {
+                    pendingItems.addAll(imported)
+                }
                 Toast.makeText(
                     this,
                     "Đã thêm ${imported.size}/${uris.size} bài",
@@ -128,7 +130,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
     private fun addToPlaylist(item: MediaItem) {
         val controller = mediaController ?: return
         if (songList.any { it.mediaId == item.mediaId }) return
