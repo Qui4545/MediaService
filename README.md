@@ -48,8 +48,3 @@ app/src/main/java/com/quyln/mediaservice/
 ├── MusicProgressManager.kt         # Theo dõi currentPosition/duration & đẩy % tiến trình
 └── MusicStorage.kt                 # Nhập URI, ghi nguyên tử qua .tmp, chống trùng & đọc danh sách
 ```
-## Demo
-
-| Browse, Category & Sort | Search & Photo Detail |
-| :---: | :---: |
-| <img src="demo/main.gif" width="240" alt="Browse, Category, Popular and Newest" /> | <img src="demo/cat.gif" width="240" alt="Search and Photo Detail" /> |
