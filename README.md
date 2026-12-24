@@ -48,3 +48,8 @@ app/src/main/java/com/quyln/mediaservice/
 ├── MusicProgressManager.kt         # Theo dõi currentPosition/duration & đẩy % tiến trình
 └── MusicStorage.kt                 # Nhập URI, ghi nguyên tử qua .tmp, chống trùng & đọc danh sách
 ```
+## Demo
+
+| Playback & Mini Player | Playlist & Import View |
+| :---: | :---: |
+| <img src="demo/media.gif" width="180" alt="Màn hình phát nhạc và thanh điều khiển" /> | <img src="demo/media_add.gif" width="180" alt="Thêm nhạc từ điện thoại vào danh sách" /> |
